@@ -4,3 +4,5 @@ for(let level = 2; level <= 9; level++){
     console.log(`${level} X ${n} = ${level * n}`)
   }
 }
+
+console.log(level)
