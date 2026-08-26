@@ -124,6 +124,9 @@ console.log("문제 1");
 const sellingProducts = products.filter(product => product["isSold"] === true);
 // console.log(sellingProducts);
 
+// 강사님 풀이
+const availableProducts = products.filter(p => !p.isSold);
+
 // ---
 
 // ### 문제 2 (⭐⭐)
@@ -136,6 +139,10 @@ const sellingProducts = products.filter(product => product["isSold"] === true);
 console.log("문제 2");
 const electroProducts = products.filter(product => product["category"] === "전자기기");
 // console.log(electroProducts);
+
+// 강사님 풀이
+const electronics = products.filter(p => p.category === "전자기기");
+electronics.forEach(elec => console.log(elec.title));
 
 // ---
 
@@ -152,6 +159,12 @@ const isHot = product => product["isSold"] === true && product["favoriteCount"] 
 const hotProducts = products.filter(isHot);
 // console.log(hotProducts);
 
+// 강사님 풀이
+const availablePopularProducts = products.filter(
+  p => !p.isSold && p.favoriteCount >= 10
+);
+availablePopularProducts.forEach(p => console.log(p.title));
+
 // ---
 
 // ## 🔄 map만 사용해서 풀기
@@ -163,6 +176,10 @@ const hotProducts = products.filter(isHot);
 console.log("문제 4");
 const productTitles = products.map(product => product["title"]);
 // console.log(productTitles);
+
+// 강사님 풀이
+const titleList = products.map(p => p.title);
+console.log(titleList);
 
 // **힌트**
 // - `map`은 배열의 각 요소를 원하는 형태로 **변환**해서 새 배열을 만들어요. 여기서는 객체 전체가 아니라 
@@ -177,6 +194,10 @@ const productTitles = products.map(product => product["title"]);
 console.log("문제 5");
 const productPricesCommission = products.map(product => product["price"] *1.05);
 // console.log(productPricesCommission);
+
+// 강사님 풀이
+const priceWithFees = products.map(p => p.price * 1.05);
+console.log(priceWithFees);
 
 // **힌트**
 // - 
@@ -205,6 +226,13 @@ const isSelling = product => {
 const newProducts = products.map(isSelling);
 // console.log(newProducts);
 
+// 강사님 풀이
+const productStatusList = products.map(p => ({
+    제목: p.title,
+    상태: p.isSold ? '판매완료' : '판매중'
+  }))
+console.log(productStatusList);
+
 // **힌트**
 // - `map` 콜백 함수 안에서 조건문(
 // isSold`가 `true`인지 아닌지)으로 상태 문자열을 먼저 결정한 다음, 새 객체를 `return` 해보세요.
@@ -223,6 +251,12 @@ const sumFavoriteCountFunc = (acc, product) => acc + product["favoriteCount"];
 const sumFavoriteCount = products.reduce(sumFavoriteCountFunc, 0);
 // console.log(sumFavoriteCount);
 
+// 강사님 풀이
+const totalFavoriteCount = products.reduce((acc, p) => {
+  return acc + p.favoriteCount
+}, 0);
+console.log(totalFavoriteCount);
+
 // **힌트**
 // - `reduce`의 콜백 함수는 `(누적값, 현재요소)` 형태로 매개변수를 받아요. 누적값에 현재 상품의 
 // favoriteCount`를 계속 더해나가면 됩니다.
@@ -237,6 +271,13 @@ console.log("문제 8");
 const expensiveProductFunc = (acc, product) => acc["price"] < product["price"] ? product : acc;
 const expensiveProduct = products.reduce(expensiveProductFunc, products[0]);
 // console.log(expensiveProduct["price"]);
+
+// 강사님 풀이
+const highPrice = products.reduce(
+  (acc, p) => acc < p.price ? p.price : acc
+  , 0
+);
+console.log(highPrice);
 
 // **힌트**
 // - 누적값을 "지금까지 발견한 가장 비싼 가격"이라고 생각해보세요. 매 요소마다 현재 상품의 가격과 누적값을 비교해서, 더 큰 쪽을 다음 누적값으로 넘겨주면 됩니다.
@@ -255,6 +296,13 @@ const sellingFurnitureProducts = products.filter(isSellingFurniture);
 const sumPriceFunc = (arr, product) => arr + product["price"];
 const sumSellingFurnitureProductsPrice = sellingFurnitureProducts.reduce(sumPriceFunc, 0);
 // console.log(sumSellingFurnitureProductsPrice);
+
+// 강사님 풀이
+const funitureTotal = products
+  .filter(p => p.category === "가구/인테리어" && !p.isSold)
+  .reduce((acc, p) => acc + p.price, 0);
+console.log(funitureTotal);
+
 
 // **힌트**
 // - 먼저 `filter`로 조건에 맞는 상품들만 걸러낸 새 배열을 만든 다음, 그 결과 배열에 `reduce`를 이어서 사용해보세요.
@@ -277,6 +325,13 @@ const isSellingLikeId4 = product => product["category"] === id4.category && prod
 const sellingLikeId4Products = products.filter(isSellingLikeId4);
 const sellingLikeId4ProductsTitle = sellingLikeId4Products.map(product => product["title"]);
 console.log(sellingLikeId4ProductsTitle);
+
+// 강사님 풀이
+const foundProduct = products.find(p => p.id === 4);
+const filterdTitleList = products.filter(
+  p => p.category === foundProduct.category
+  && !p.isSold
+).map(p => p.title);
 
 // **힌트**
 // - `find`는 조건에 맞는 **첫 번째 요소 하나**만 반환해요. `filter`처럼 배열 전체를 반환하지 않는다는 차이를 꼭 기억하세요.
