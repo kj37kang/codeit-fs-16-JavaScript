@@ -26,7 +26,7 @@ const posts = [
     likes: 1240,
     image: "https://picsum.photos/seed/post1/600/600",
     alt: "한강에서 찍은 노을 사진",
-    hashtags: ["한강", "노을", "서울"],
+    hashtags: ["한강", "노을", "서울", "is실화?"],
   },
   {
     id: 4,
@@ -79,3 +79,4 @@ const posts = [
 ];
 
 
+const ranked = [...posts].sort((a, b) => a.likes > b.likes);
