@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body{
+      background: gray;
+    }
+    .root{
+      width: 50%;
+      height: calc(100vh / 2);
+      background: skyblue;
+    }
+    .parent{
+      width: 50%;
+      height: calc(100vh / 4);
+      background: pink;
+    }
+    .child{
+      width: 50%;
+      height: calc(100vh / 8);
+      background: tomato;
+    }
+  </style>
+</head>
+<body>
+  <div class="root">
+    <div class="parent">
+      <div class="child"></div>
+    </div>
+  </div>
+  <script>
+    document.body.addEventListener('click', event => {
+      alert('body!!');
+    })
+    document.querySelector('.root').addEventListener('click', event => {
+      alert('root!!');
+    })
+    document.querySelector('.parent').addEventListener('click', event => {
+      alert('parent!!');
+    })
+    document.querySelector('.child').addEventListener('click', event => {
+      alert('child!!');
+    })
+  </script>
+</body>
+</html>
