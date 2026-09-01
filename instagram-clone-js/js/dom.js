@@ -1,51 +1,21 @@
+// 서버 통신 시작함수
+const loadPosts = () => { 
+  console.log('서버에서 피드목록을 불러옵니다...');
+  const data = fetch('http://localhost:3001/posts');
+  const json = data.then(response => response.json());
+  return json;
+};
+
+let feedPosts = loadPosts();
+
 const card = document.querySelector('article');
 
-let feedPosts = loadFeed() ?? posts.map(post => ({...post, liked: false, comments: []}));
 
-// step1 태그 생성
-const line = document.createElement('p');
-line.classList.add('post-location');
-line.textContent = '여의도 한강공원';
-
-const header = card.querySelector('.post-header');
-
-const headerTitle = header.querySelector('p');
-
-headerTitle.after(line);
-
-for (const child of header.children) {
-  // console.log(`${child.tagName}, ${child.className || '(클래스 없음)'}`);
-}
-
-// instagram-clone-js/js/dom.js
 const box = document.querySelector('.hashtags');
 const first = box.querySelector('.hashtag-chip');
 
-const mark = (text) => {
-  const span = document.createElement('span');
-  span.textContent = text;
-  return span;
-};
 
-// box.prepend(mark("[prepend]"));
-// box.append(mark("[append]"));
-// first.before(mark("[before]"));
-// first.after(mark("[after]"));
 
-// step 3
-// instagram-clone-js/js/dom.js
-const quiet = posts[1];
-const chips = card.querySelectorAll('.hashtag-chip');
-
-chips.forEach((chip, index) => {
-  if (index < quiet.hashtags.length) {
-    chip.textContent = `#${quiet.hashtags[index]}`;
-  } else {
-    chip.remove();
-  }
-});
-
-// step 4
 const fillTags = (article, hashtags) => {
   const box = article.querySelector('.hashtags');
 
@@ -61,31 +31,6 @@ const fillTags = (article, hashtags) => {
   }
 };
 
-fillTags(card, posts[4].hashtags);
-
-const show = (post) => {
-  fillTags(card, post.hashtags);
-  const chips = [...card.querySelectorAll('.hashtag-chip')];
-  const shown =
-    chips.length === 0
-      ? '(없음)'
-      : chips.map((chip) => chip.textContent).join(' ');
-  // console.log(
-  //   `${post.username} 태그${post.hashtags.length}개 → 칩${chips.length}칸${shown}`,
-  // );
-};
-
-show(posts[2]);
-
-const makeLink = (url, text) => {
-  const link = document.createElement('a');
-  link.setAttribute('href', url);
-  link.textContent = text;
-  box.append(link);
-};
-
-makeLink('https://www.google.com', '구글로 이동');
-makeLink('https://www.github.com', '깃허브로 고고고~');
 
 // step 7
 const cardShell = `
@@ -109,7 +54,7 @@ const cardShell = `
   <p class="like-count"></p>
 
   <div class="hashtags"></div>
-  
+
   <ul class="comment-list"></ul>
 
   <footer>
@@ -133,22 +78,25 @@ const fillLocation = (article, location) => {
 };
 
 const fillComments = (article, comments) => {
-  const list = article.querySelector(".comment-list");
+  const list = article.querySelector('.comment-list');
 
-  for (const old of list.querySelectorAll("li")) {
+  for (const old of list.querySelectorAll('li')) {
     old.remove();
   }
 
   for (const text of comments) {
-    const line = document.createElement("li");
+    const line = document.createElement('li');
     line.textContent = text;
     list.append(line);
   }
 };
 
 const fillPost = (article, post) => {
+
   article.setAttribute('data-id', post.id);
+  // 공유하기 기능을 위한 id 부여
   article.setAttribute('id', `post-${post.id}`);
+
   article.querySelector('.post-header p').textContent = post.username;
 
   const avatar = article.querySelector('.post-header img');
@@ -164,7 +112,7 @@ const fillPost = (article, post) => {
 
   article.querySelector('figcaption').textContent = post.caption;
   article.querySelector('.like-count').textContent = `좋아요 ${post.likes}개`;
-
+  
   const likeBtn = article.querySelector('.like-btn');
   if (post.liked) {
     likeBtn.textContent = '♥';
@@ -178,12 +126,13 @@ const fillPost = (article, post) => {
   fillTags(article, post.hashtags);
   fillComments(article, post.comments);
 
-  const box = article.querySelector(".comment-form textarea");
-  box.setAttribute("id", `comment-${post.id}`);
+  const box = article.querySelector('.comment-form textarea');
+  box.setAttribute('id', `comment-${post.id}`);
   article
-    .querySelector(".comment-form label")
-    .setAttribute("for", `comment-${post.id}`);
+    .querySelector('.comment-form label')
+    .setAttribute('for', `comment-${post.id}`);
 };
+
 
 const toggleLike = id => { 
   feedPosts = feedPosts.map(post => 
@@ -195,7 +144,8 @@ const toggleLike = id => {
       }
       : post
   );
-  saveFeed(feedPosts);
+
+  // saveFeed(feedPosts);
   render(feedPosts);
 };
 
@@ -209,6 +159,7 @@ const createCard = (post) => {
 };
 
 const feedMain = document.querySelector('main');
+
 const render = (posts) => {
   feedMain.innerHTML = '';
 
@@ -217,54 +168,68 @@ const render = (posts) => {
   }
 };
 
-render(feedPosts);
+feedPosts.then((results) => render(results.map(p => ({...p, comments:[]}))));
+// render(feedPosts);
+
 
 // 댓글을 등록하는 함수
-const addComment = (id, text) => {
-  // 댓글이 작성되면 댓글의 내용을 posts 배열에 있는 해당 피드 객체를 찾아서
-  // 그 객체 안에 comments 배열에 쌓는다.
+const addComment = (id, text) => { 
 
-  // const foundPost = feedPosts.find(post => post.id === id);
-  // foundPost.comments.push(text);
-  // console.log(foundPost);
+  // 댓글이 작성되면 댓글의 내용을 posts배열에 있는 해당 피드 객체를 찾아서
+  // 그 객체 안에 comments배열에 쌓는다.
 
-  feedPosts = feedPosts.map((post) =>
-    post.id === id ? { ...post, comments: [...post.comments, text] } : post,
+  //1. id에 해당하는 객체를 탐색해낸다.
+  feedPosts = feedPosts.map(post => (
+      post.id === id
+        ? { ...post, comments: [...post.comments, text] }
+        : post
+    )
   );
 
-  saveFeed(feedPosts);
+  // saveFeed(feedPosts);
   render(feedPosts);
 };
 
-//===============이벤트 바인딩================//
 
+
+//=========== 이벤트 바인딩 ==============//
+
+// 전역적으로 main에 이벤트를 딱 1번만 건다.
 feedMain.addEventListener('click', event => {
-  // const isLikeBtn = event.target.classList.contains('like-btn');
-  const isLikeBtn = event.target.closest('.like-btn');
-  const buttons = event.target.closest('.icon-btn');
 
-  if(!buttons) return;
+  // 모든 버튼에서만 이벤트가 터지도록 설정
+  const button = event.target.closest('.icon-btn');
+  // const button = event.target.classList.contains('icon-btn');
+  // console.log('지금 누른것!',event.target);
+  // console.log('버튼인가? ', button);
 
-  console.log(buttons.textContent);
-
+  if (!button) {
+    return;
+  }
+  console.log(`버튼을 눌렀어요 —${event.target.textContent}`);
+  
   const article = event.target.closest('article');
-  const id = Number(article.dataset.id);
+  const id = article.getAttribute('data-id');
 
-  if(event.target.closest('.like-btn')){
-    toggleLike(id);
-  } else if(event.target.closest('.share-btn')){
+  if (event.target.closest('.like-btn')) { // 좋아요 버튼에 대한 동작
+    toggleLike(Number(id));
+  } else if (event.target.closest('.share-btn')) {
     window.location.hash = `post-${id}`;
-  }else if(event.target.closest('.comment-btn')){
+  } else if (event.target.closest('.comment-btn')) {
     document.querySelector(`#comment-${id}`).focus();
   }
 });
 
-feedMain.addEventListener('submit', event => {
+feedMain.addEventListener('submit', (event) => {
   event.preventDefault();
-
-  const id = Number(event.target.closest("article").getAttribute("data-id"));
-
+  
+  
+  // 어떤 피드에 댓글을 썼는지
+  const id = Number(event.target.closest('article').getAttribute('data-id'));
+  // 무슨 댓글을 썼는지
   const text = event.target.querySelector('textarea').value.trim();
 
   addComment(id, text);
-})
+
+
+});
