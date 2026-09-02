@@ -1,9 +1,18 @@
 // 서버 통신 시작함수
-const loadPosts = () => { 
+const loadPosts = async () => { 
   console.log('서버에서 피드목록을 불러옵니다...');
-  const data = fetch('http://localhost:3001/posts');
-  const json = data.then(response => response.json());
-  return json;
+  try{
+    const response = await fetch('http://localhost:3001/postㅋ');
+    const json = response.json();
+
+    if(!response.ok){
+      throw new Error();
+    }
+
+    return json;
+  }catch(err){
+    console.log('에러가 났습니다.');
+  }
 };
 
 let feedPosts = loadPosts();
